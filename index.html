@@ -530,6 +530,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
           <div class="slide"><button type="button" aria-label="Note from a hotel guest, tap to enlarge"><img src="img/msg-venmo.jpg" alt="Note from a hotel guest" loading="lazy" decoding="async"></button></div>
           <div class="slide"><button type="button" aria-label="Facebook comments, tap to enlarge"><img src="img/msg-facebook.jpg" alt="Facebook comments" loading="lazy" decoding="async"></button></div>
           <div class="slide"><button type="button" aria-label="Wayne on collaborating with Danny, tap to enlarge"><img src="img/msg-wayne.jpg" alt="Wayne on collaborating with Danny" loading="lazy" decoding="async"></button></div>
+          <div class="slide"><button type="button" aria-label="Instagram comment from Luis, tap to enlarge"><img src="img/msg-instagram-luis.jpg" alt="Instagram comment from Luis: what amazing performers" loading="lazy" decoding="async"></button></div>
         </div>
         <button class="nav next" type="button" aria-label="Next review">&#8250;</button>
       </div>
@@ -573,7 +574,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
         <div class="gtrack" id="gtrack" tabindex="0" aria-label="Band photos, swipe or use arrows"></div>
         <button class="nav next" type="button" aria-label="Next photo">&#8250;</button>
       </div>
-      <p class="msgs-note" id="gcount">1 / 41</p>
+      <p class="msgs-note" id="gcount">1 / 42</p>
     </div>
   </section>
 
@@ -701,9 +702,9 @@ const VIDS=[["5iW-wVq7_XA","Promo"],["NlutmYj7sOs","Clip 1"],["svxMGPzQZZs","Cli
   document.getElementById("show").addEventListener("mouseleave",start);
   track.scrollLeft=0;mark();
   // Gallery order: first file = photo 1. To add or move a photo, put the file in img/gallery and edit this list.
-  const GALLERY=["poster-duo.jpg","g01.jpg","g02.jpg","g03.jpg","g04.jpg","g05.jpg","g06.jpg","g07.jpg","g08.jpg","g09.jpg","g10.jpg","g11.jpg","g12.jpg","g13.jpg","g14.jpg","g15.jpg","g16.jpg","g17.jpg","g18.jpg","g19.jpg","g20.jpg","g21.jpg","g22.jpg","g23.jpg","g24.jpg","g25.jpg","g26.jpg","g27.jpg","g28.jpg","g29.jpg","g30.jpg","g31.jpg","g32.jpg","g33.jpg","danny-sax-stage.jpg","g34.jpg","g35.jpg","g36.jpg","g37.jpg","g38.jpg","g39.jpg"];
-  const GDIM={"danny-sax-stage.jpg":[814,1200],"g01.jpg":[586,800],"g02.jpg":[673,673],"g03.jpg":[1100,495],"g04.jpg":[586,800],"g05.jpg":[600,800],"g06.jpg":[800,800],"g07.jpg":[800,800],"g08.jpg":[1067,800],"g09.jpg":[600,800],"g10.jpg":[640,800],"g11.jpg":[720,734],"g12.jpg":[527,800],"g13.jpg":[522,800],"g14.jpg":[1100,619],"g15.jpg":[600,800],"g16.jpg":[624,800],"g17.jpg":[527,800],"g18.jpg":[431,800],"g19.jpg":[594,594],"g20.jpg":[502,649],"g21.jpg":[630,800],"g22.jpg":[583,800],"g23.jpg":[422,800],"g24.jpg":[941,800],"g25.jpg":[960,720],"g26.jpg":[600,800],"g27.jpg":[1024,683],"g28.jpg":[748,800],"g29.jpg":[741,800],"g30.jpg":[912,800],"g31.jpg":[721,800],"g32.jpg":[600,800],"g33.jpg":[527,800],"g34.jpg":[600,800],"g35.jpg":[609,800],"g36.jpg":[668,800],"g37.jpg":[1067,800],"g38.jpg":[600,800],"g39.jpg":[600,800],"poster-duo.jpg":[800,1200]};
-  const GALT={"poster-duo.jpg":"Danny and Christina of Mystic Tiger Band with sax and guitar on a classic Mercedes","danny-sax-stage.jpg":"Danny Mancuso playing saxophone on stage"};
+  const GALLERY=["artist-row-poster.jpg","poster-duo.jpg","g01.jpg","g02.jpg","g03.jpg","g04.jpg","g05.jpg","g06.jpg","g07.jpg","g08.jpg","g09.jpg","g10.jpg","g11.jpg","g12.jpg","g13.jpg","g14.jpg","g15.jpg","g16.jpg","g17.jpg","g18.jpg","g19.jpg","g20.jpg","g21.jpg","g22.jpg","g23.jpg","g24.jpg","g25.jpg","g26.jpg","g27.jpg","g28.jpg","g29.jpg","g30.jpg","g31.jpg","g32.jpg","g33.jpg","danny-sax-stage.jpg","g34.jpg","g35.jpg","g36.jpg","g37.jpg","g38.jpg","g39.jpg"];
+  const GDIM={"artist-row-poster.jpg":[922,877],"danny-sax-stage.jpg":[814,1200],"g01.jpg":[586,800],"g02.jpg":[673,673],"g03.jpg":[1100,495],"g04.jpg":[586,800],"g05.jpg":[600,800],"g06.jpg":[800,800],"g07.jpg":[800,800],"g08.jpg":[1067,800],"g09.jpg":[600,800],"g10.jpg":[640,800],"g11.jpg":[720,734],"g12.jpg":[527,800],"g13.jpg":[522,800],"g14.jpg":[1100,619],"g15.jpg":[600,800],"g16.jpg":[624,800],"g17.jpg":[527,800],"g18.jpg":[431,800],"g19.jpg":[594,594],"g20.jpg":[502,649],"g21.jpg":[630,800],"g22.jpg":[583,800],"g23.jpg":[422,800],"g24.jpg":[941,800],"g25.jpg":[960,720],"g26.jpg":[600,800],"g27.jpg":[1024,683],"g28.jpg":[748,800],"g29.jpg":[741,800],"g30.jpg":[912,800],"g31.jpg":[721,800],"g32.jpg":[600,800],"g33.jpg":[527,800],"g34.jpg":[600,800],"g35.jpg":[609,800],"g36.jpg":[668,800],"g37.jpg":[1067,800],"g38.jpg":[600,800],"g39.jpg":[600,800],"poster-duo.jpg":[800,1200]};
+  const GALT={"artist-row-poster.jpg":"Mystic Tiger Band poster for their show at Artist Row, Anaheim GardenWalk","poster-duo.jpg":"Danny and Christina of Mystic Tiger Band with sax and guitar on a classic Mercedes","danny-sax-stage.jpg":"Danny Mancuso playing saxophone on stage"};
   const gt=document.getElementById("gtrack"),gc=document.getElementById("gcount"),GN=GALLERY.length;let gcur=0,gtimer=null;
   for(let i=1;i<=GN;i++){const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Band photo "+i+", tap to enlarge");const im=document.createElement("img");const dm=GDIM[GALLERY[i-1]];if(dm){im.width=dm[0];im.height=dm[1];}im.loading="lazy";im.decoding="async";im.src="img/gallery/"+GALLERY[i-1];im.alt=GALT[GALLERY[i-1]]||"Mystic Tiger Band photo "+i;b.appendChild(im);b.addEventListener("click",()=>{lbi.src=im.src;lbi.alt=im.alt;try{lb.showModal()}catch(e){lb.setAttribute("open","")}});gt.appendChild(b);}
   const gs=[...gt.children];
