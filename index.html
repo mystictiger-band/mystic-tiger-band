@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mystic Tiger Band">
 <meta property="og:title" content="Mystic Tiger Band | Live Wedding &amp; Event Band">
-<meta property="og:description" content="R&amp;B, Yacht Rock, Motown, Classic Oldies &amp; Current Pop for weddings, corporate events and upscale venues. Duo from $200.">
+<meta property="og:description" content="R&amp;B, Yacht Rock, Motown, Oldies &amp; Current Pop for weddings, corporate events and upscale venues. Duo from $200.">
 <meta property="og:url" content="https://mystictigerband.com/">
 <meta property="og:image" content="https://mystictigerband.com/img/duo-live-music.jpg">
 <meta property="og:image:alt" content="Danny and Christina of Mystic Tiger Band, live music for weddings and events">
@@ -236,11 +236,17 @@ nav{font-size:16px}
 .lede{font-size:clamp(18px,2vw,20px);max-width:32ch;margin-top:60px;color:var(--cream)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .mini-proof{margin-top:24px;color:var(--muted);font-size:15px}
-/* Playing next box in the hero. data-until hides it automatically after that date */
-.next-gig{display:inline-block;margin-top:22px;background:var(--panel);border:1px solid var(--red);border-left-width:4px;border-radius:8px;padding:14px 22px 14px 18px}
-.next-gig .eyebrow{margin:0 0 4px}
-.next-gig .ng-what{margin:0;font-family:var(--display);font-size:clamp(20px,2.4vw,24px);line-height:1.25;color:var(--cream)}
-.next-gig .ng-sub{margin:2px 0 0;color:var(--muted);font-size:15px}
+/* Playing Next: red button in the hero opens #gigDialog. Each gig's data-date hides it after that day; no gigs left = no button */
+.gig-btn{margin-top:22px;background:var(--red);border-color:var(--red);color:#fff}
+.gig-btn:hover{background:#c41e23;border-color:#c41e23;color:#fff}
+#gigDialog{background:var(--panel);color:var(--cream);border:1px solid var(--red);border-radius:10px;padding:24px;max-width:min(92vw,440px);width:100%}
+#gigDialog h3{font-size:26px;margin-bottom:14px}
+.gig-list{list-style:none;margin:0;padding:0}
+.gig-list li{border-top:1px solid var(--line);padding:12px 0}
+.gig-list li:last-child{border-bottom:1px solid var(--line)}
+.gig-list .gl-date{display:block;font-family:var(--display);font-size:20px;color:var(--gold)}
+.gig-list .gl-what{display:block;font-size:17px;color:var(--cream)}
+.gig-list .gl-time{display:block;font-size:15px;color:var(--muted)}
 .reel{position:relative;display:block;aspect-ratio:2/3;border-radius:8px;overflow:hidden;text-decoration:none;border:1px solid var(--line);max-width:100%}
 .reel img{width:100%;height:100%;object-fit:cover}
 .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,transparent 80%,rgba(6,5,5,.75))}
@@ -448,17 +454,13 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
       <p class="eyebrow hero-place">Live Music Anywhere in the World</p>
       <div>
         <h1 class="wordmark"><img class="wm-img" src="img/wordmark.png" alt="Mystic Tiger Band" width="765" height="348"><span class="sr-only"> · Live Wedding &amp; Event Band in Long Beach, Los Angeles &amp; Orange County</span></h1>
-        <p class="lede">R&amp;B, Yacht Rock, Motown, Classic Oldies &amp; Current Pop, for Weddings, Corporate Parties and Upscale Venues.</p>
+        <p class="lede">R&amp;B, Yacht Rock, Motown, Oldies &amp; Current Pop, for Weddings, Corporate Parties and Upscale Venues.</p>
         <div class="cta-row">
           <a class="btn btn-solid" href="#book">Book Now</a>
           <a class="btn btn-ghost" href="#packages">See packages</a>
         </div>
         <p class="mini-proof"><span class="stars">★★★★★</span>&nbsp; Loved by brides, grooms &amp; venues</p>
-        <div class="next-gig" id="nextGig" data-until="2026-12-14">
-          <p class="eyebrow">Playing Next</p>
-          <p class="ng-what">Private Party &middot; 12/14</p>
-          <p class="ng-sub">@Artist Row, Anaheim</p>
-        </div>
+        <button class="btn gig-btn" type="button" id="gigBtn">Playing Next</button>
       </div>
       <a class="reel" href="https://youtu.be/5iW-wVq7_XA" target="_blank" rel="noopener" aria-label="Watch the Mystic Tiger promo video">
         <img src="img/duo-live-music.jpg" alt="Danny and Christina with the red Mystic Tiger logo: Live Music, MysticTigerBand.com">
@@ -468,6 +470,9 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
     </div>
   </section>
 
+  <dialog id="gigDialog"><h3>Where We&rsquo;re Playing</h3><ul class="gig-list" id="gigList">
+    <li data-date="2026-12-14"><span class="gl-date">12/14/2026</span><span class="gl-what">Private Party @Artist Row, Anaheim</span><span class="gl-time">5:30 PM</span></li>
+  </ul><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
   <dialog id="depDialog"><h3>Deposit or tip</h3><img class="qr" src="img/payment-qr.jpg" alt="QR codes for PayPal, Cash App and Venmo"><p>Scan for <b>PayPal, Cash App or Venmo</b>, or send by <b>Zelle</b> through Chase to <b>(562) 284-3541</b>.</p><p>Deposits hold your date and are non-refundable, unless we can't perform. Text us after paying for a receipt.</p><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
   <dialog id="vidDialog"><div class="vidwrap"><iframe id="vidFrame" title="Mystic Tiger video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
   <dialog id="lightbox"><img id="lbImg" alt=""><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
@@ -660,7 +665,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
 </footer>
 
 <script>
-(function(){var g=document.getElementById("nextGig");if(!g)return;var u=(g.dataset.until||"").split("-");if(u.length!==3)return;if(new Date()>=new Date(+u[0],u[1]-1,+u[2]+1))g.remove();})();
+(function(){var b=document.getElementById("gigBtn"),d=document.getElementById("gigDialog"),l=document.getElementById("gigList");if(!b||!d||!l)return;var now=new Date();l.querySelectorAll("li[data-date]").forEach(function(li){var u=li.dataset.date.split("-");if(u.length===3&&now>=new Date(+u[0],u[1]-1,+u[2]+1))li.remove();});if(!l.querySelector("li")){b.remove();return;}b.addEventListener("click",function(){try{d.showModal()}catch(e){d.setAttribute("open","")}});d.addEventListener("click",function(e){if(e.target===d)d.close();});})();
 // A refresh always starts at the top (Home), even if the address ends in #book etc.
 try{history.scrollRestoration="manual";}catch(e){}
 (()=>{const n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null;const isReload=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(!isReload)return;if(location.hash)history.replaceState(null,"",location.pathname+location.search);const top=()=>{try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(e){window.scrollTo(0,0);}};top();addEventListener("load",()=>{top();setTimeout(top,60);});})();
