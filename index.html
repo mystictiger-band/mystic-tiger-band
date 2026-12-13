@@ -236,6 +236,11 @@ nav{font-size:16px}
 .lede{font-size:clamp(18px,2vw,20px);max-width:32ch;margin-top:60px;color:var(--cream)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .mini-proof{margin-top:24px;color:var(--muted);font-size:15px}
+/* Playing next box in the hero. data-until hides it automatically after that date */
+.next-gig{display:inline-block;margin-top:22px;background:var(--panel);border:1px solid var(--gold);border-left-width:4px;border-radius:8px;padding:14px 22px 14px 18px}
+.next-gig .eyebrow{margin:0 0 4px}
+.next-gig .ng-what{margin:0;font-family:var(--display);font-size:clamp(20px,2.4vw,24px);line-height:1.25;color:var(--cream)}
+.next-gig .ng-sub{margin:2px 0 0;color:var(--muted);font-size:15px}
 .reel{position:relative;display:block;aspect-ratio:2/3;border-radius:8px;overflow:hidden;text-decoration:none;border:1px solid var(--line);max-width:100%}
 .reel img{width:100%;height:100%;object-fit:cover}
 .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,transparent 80%,rgba(6,5,5,.75))}
@@ -449,6 +454,11 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
           <a class="btn btn-ghost" href="#packages">See packages</a>
         </div>
         <p class="mini-proof"><span class="stars">★★★★★</span>&nbsp; Loved by brides, grooms &amp; venues</p>
+        <div class="next-gig" id="nextGig" data-until="2026-12-14">
+          <p class="eyebrow">Playing Next</p>
+          <p class="ng-what">Private Party &middot; 12/14</p>
+          <p class="ng-sub">@Artist Row, Anaheim</p>
+        </div>
       </div>
       <a class="reel" href="https://youtu.be/5iW-wVq7_XA" target="_blank" rel="noopener" aria-label="Watch the Mystic Tiger promo video">
         <img src="img/duo-live-music.jpg" alt="Danny and Christina with the red Mystic Tiger logo: Live Music, MysticTigerBand.com">
@@ -650,6 +660,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
 </footer>
 
 <script>
+(function(){var g=document.getElementById("nextGig");if(!g)return;var u=(g.dataset.until||"").split("-");if(u.length!==3)return;if(new Date()>=new Date(+u[0],u[1]-1,+u[2]+1))g.remove();})();
 // A refresh always starts at the top (Home), even if the address ends in #book etc.
 try{history.scrollRestoration="manual";}catch(e){}
 (()=>{const n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null;const isReload=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(!isReload)return;if(location.hash)history.replaceState(null,"",location.pathname+location.search);const top=()=>{try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(e){window.scrollTo(0,0);}};top();addEventListener("load",()=>{top();setTimeout(top,60);});})();
