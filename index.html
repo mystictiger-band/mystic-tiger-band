@@ -236,17 +236,24 @@ nav{font-size:16px}
 .lede{font-size:clamp(18px,2vw,20px);max-width:32ch;margin-top:60px;color:var(--cream)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .mini-proof{margin-top:24px;color:var(--muted);font-size:15px}
-/* Playing Next: red button in the hero opens #gigDialog. Each gig's data-date hides it after that day; no gigs left = no button */
+/* Playing Next: red button in the hero opens #gigDialog. Full calendar lives in #gigList; JS greys out past dates and puts the next upcoming one in the box on top */
 .gig-btn{margin-top:22px;background:var(--red);border-color:var(--red);color:#fff}
 .gig-btn:hover{background:#c41e23;border-color:#c41e23;color:#fff}
-#gigDialog{background:var(--panel);color:var(--cream);border:1px solid var(--red);border-radius:10px;padding:24px;max-width:min(92vw,440px);width:100%}
+#gigDialog{background:var(--panel);color:var(--cream);border:1px solid var(--red);border-radius:10px;padding:24px;max-width:min(92vw,520px);width:100%}
 #gigDialog h3{font-size:26px;margin-bottom:14px}
-.gig-list{list-style:none;margin:0;padding:0}
-.gig-list li{border-top:1px solid var(--line);padding:12px 0}
-.gig-list li:last-child{border-bottom:1px solid var(--line)}
-.gig-list .gl-date{display:block;font-family:var(--display);font-size:20px;color:var(--gold)}
-.gig-list .gl-what{display:block;font-size:17px;color:var(--cream)}
-.gig-list .gl-time{display:block;font-size:15px;color:var(--muted)}
+.gig-next{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;background:var(--ink);padding:12px 16px;margin-bottom:18px}
+.gig-next .eyebrow{margin:0 0 4px}
+.gig-next .gn-date{margin:0;font-family:var(--display);font-size:22px;color:var(--gold)}
+.gig-next .gn-what{margin:2px 0 0;color:var(--cream);font-size:16px}
+.cal-label{margin:0 0 6px}
+.cal-scroll{max-height:min(44vh,420px);overflow-y:auto;border-bottom:1px solid var(--line);padding-right:6px;scrollbar-color:var(--gold) transparent}
+.cal{list-style:none;margin:0;padding:0}
+.cal .cal-month{position:sticky;top:0;z-index:1;background:var(--panel);font-family:var(--display);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding:12px 0 6px;border-bottom:1px solid var(--line)}
+.cal li[data-date]{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+.cal li[data-date] b{font-family:var(--mono);font-weight:400;font-variant-numeric:tabular-nums;color:var(--cream)}
+.cal li[data-date] span{color:var(--cream)}
+.cal li.past span{color:var(--muted)}
+.cal li.next{border-left:3px solid var(--red);padding-left:9px;background:color-mix(in srgb,var(--red) 12%,transparent)}
 .reel{position:relative;display:block;aspect-ratio:2/3;border-radius:8px;overflow:hidden;text-decoration:none;border:1px solid var(--line);max-width:100%}
 .reel img{width:100%;height:100%;object-fit:cover}
 .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,transparent 80%,rgba(6,5,5,.75))}
@@ -470,9 +477,120 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
     </div>
   </section>
 
-  <dialog id="gigDialog"><h3>Where We&rsquo;re Playing</h3><ul class="gig-list" id="gigList">
-    <li data-date="2026-12-14"><span class="gl-date">12/14/2026</span><span class="gl-what">Private Party @Artist Row, Anaheim</span><span class="gl-time">5:30 PM</span></li>
-  </ul><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
+  <dialog id="gigDialog"><h3>Where We&rsquo;re Playing</h3>
+    <div class="gig-next" id="gigNext" hidden><p class="eyebrow">Playing Next</p><p class="gn-date" id="gnDate"></p><p class="gn-what" id="gnWhat"></p></div>
+    <p class="eyebrow cal-label">Full Calendar</p>
+    <div class="cal-scroll"><ul class="cal" id="gigList">
+      <li class="cal-month">January 2026</li>
+      <li data-date="2026-01-04"><b>01/04</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-01-11"><b>01/11</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-01-18"><b>01/18</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-01-25"><b>01/25</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-01-29"><b>01/29</b><span>Leisure World 7-9pm CC Band</span></li>
+      <li class="cal-month">February 2026</li>
+      <li data-date="2026-02-01"><b>02/01</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-02-08"><b>02/08</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-02-11"><b>02/11</b><span>Long Beach Yacht Club Baby Shower 11am-1pm CC Band</span></li>
+      <li data-date="2026-02-18"><b>02/18</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-02-25"><b>02/25</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li class="cal-month">March 2026</li>
+      <li data-date="2026-03-01"><b>03/01</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-03-06"><b>03/06</b><span>Huntington Harbor Yacht Club 7-9:30pm CC Band</span></li>
+      <li data-date="2026-03-08"><b>03/08</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-03-15"><b>03/15</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-03-22"><b>03/22</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-03-29"><b>03/29</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li class="cal-month">April 2026</li>
+      <li data-date="2026-04-05"><b>04/05</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-04-12"><b>04/12</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-04-19"><b>04/19</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-04-25"><b>04/25</b><span>Brightwater's 6:30-9:30pm Huntington Beach CC Band</span></li>
+      <li data-date="2026-04-26"><b>04/26</b><span>Seal Beach Car Show CC Band</span></li>
+      <li class="cal-month">May 2026</li>
+      <li data-date="2026-05-03"><b>05/03</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-05-07"><b>05/07</b><span>Brightwater's Wine Bar Huntington Beach CC Band</span></li>
+      <li data-date="2026-05-08"><b>05/08</b><span>Garden Grove Amphitheater 5:30-6:30pm ADM</span></li>
+      <li data-date="2026-05-08"><b>05/08</b><span>Marina Wine Bar Duo 7:30-10:30pm MYSTIC TIGER</span></li>
+      <li data-date="2026-05-09"><b>05/09</b><span>Long Beach Art Walk 2-5pm MYSTIC TIGER</span></li>
+      <li data-date="2026-05-10"><b>05/10</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-05-14"><b>05/14</b><span>4th and Vine 8pm-9pm CC Band</span></li>
+      <li data-date="2026-05-16"><b>05/16</b><span>Art Crawl noon-2pm CC Band</span></li>
+      <li data-date="2026-05-17"><b>05/17</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-05-24"><b>05/24</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-05-25"><b>05/25</b><span>Marina Wine Bar 4pm-7pm CC Band</span></li>
+      <li data-date="2026-05-29"><b>05/29</b><span>Bogart's Coffee House 6-8pm MYSTIC TIGER</span></li>
+      <li data-date="2026-05-31"><b>05/31</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li class="cal-month">June 2026</li>
+      <li data-date="2026-06-05"><b>06/05</b><span>Marina Wine Bar 7pm-10pm MYSTIC TIGER</span></li>
+      <li data-date="2026-06-07"><b>06/07</b><span>Marina Wine Bar 7pm-10pm CC Band</span></li>
+      <li data-date="2026-06-11"><b>06/11</b><span>Marina Wine Bar 7pm-10pm MYSTIC TIGER</span></li>
+      <li data-date="2026-06-13"><b>06/13</b><span>Second Saturday Art Walk Hellada Art Gallery 2pm-5pm MYSTIC TIGER</span></li>
+      <li data-date="2026-06-14"><b>06/14</b><span>Marina Wine Bar 7pm-10pm CC Band</span></li>
+      <li data-date="2026-06-21"><b>06/21</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-06-26"><b>06/26</b><span>Artist Row 5-8pm KF Band</span></li>
+      <li data-date="2026-06-27"><b>06/27</b><span>Artist Row 5-8pm KF Band</span></li>
+      <li data-date="2026-06-28"><b>06/28</b><span>Artist Row 1-4pm KF Band</span></li>
+      <li data-date="2026-06-28"><b>06/28</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-06-29"><b>06/29</b><span>Leisure World Motown Night (Private Party) MR Band</span></li>
+      <li class="cal-month">July 2026</li>
+      <li data-date="2026-07-03"><b>07/03</b><span>Dave and Buster's (Private Party) MYSTIC TIGER 6pm-9pm</span></li>
+      <li data-date="2026-07-04"><b>07/04</b><span>Huntington Harbor Yacht Club 3-6pm CC Band</span></li>
+      <li data-date="2026-07-05"><b>07/05</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-07-10"><b>07/10</b><span>Marina Wine Bar 7pm-10pm MYSTIC TIGER</span></li>
+      <li data-date="2026-07-11"><b>07/11</b><span>Private Party Huntington Beach My Place Bar and Grill</span></li>
+      <li data-date="2026-07-12"><b>07/12</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-07-18"><b>07/18</b><span>Marina Wine Bar 7pm-10pm MYSTIC TIGER</span></li>
+      <li data-date="2026-07-19"><b>07/19</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-07-26"><b>07/26</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li class="cal-month">August 2026</li>
+      <li data-date="2026-08-01"><b>08/01</b><span>Qargo Coffee House 1pm-4pm MYSTIC TIGER</span></li>
+      <li data-date="2026-08-02"><b>08/02</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-08-09"><b>08/09</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-08-16"><b>08/16</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-08-20"><b>08/20</b><span>Harbor Express Cruise 6-8pm CC Band</span></li>
+      <li data-date="2026-08-21"><b>08/21</b><span>Marina Wine Bar 7pm-10pm MYSTIC TIGER</span></li>
+      <li data-date="2026-08-23"><b>08/23</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-08-28"><b>08/28</b><span>Qargo Coffee House 1pm-4pm MYSTIC TIGER</span></li>
+      <li data-date="2026-08-29"><b>08/29</b><span>Huntington Yacht Club 7-10pm CC Band</span></li>
+      <li data-date="2026-08-30"><b>08/30</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li class="cal-month">September 2026</li>
+      <li data-date="2026-09-05"><b>09/05</b><span>Tammy's Birthday Party 1-4pm CC Band</span></li>
+      <li data-date="2026-09-06"><b>09/06</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-09-10"><b>09/10</b><span>Marina Wine Bar 7pm-10pm MYSTIC TIGER</span></li>
+      <li data-date="2026-09-12"><b>09/12</b><span>Second Saturday Art Walk Hellada Art Gallery 12-2:30pm MYSTIC TIGER</span></li>
+      <li data-date="2026-09-12"><b>09/12</b><span>Rossmoor Festival 4-5:30pm CC Band</span></li>
+      <li data-date="2026-09-13"><b>09/13</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-09-15"><b>09/15</b><span>Leisure World 6-9pm MR Band</span></li>
+      <li data-date="2026-09-18"><b>09/18</b><span>Marina Wine Bar 7pm-10pm MYSTIC TIGER</span></li>
+      <li data-date="2026-09-20"><b>09/20</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-09-26"><b>09/26</b><span>EMILY'S WEDDING 6-10PM MYSTIC TIGER</span></li>
+      <li data-date="2026-09-27"><b>09/27</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li class="cal-month">October 2026</li>
+      <li data-date="2026-10-02"><b>10/02</b><span>Hyatt Regency Hotel - Long Beach Music Museum 5:30-7:30pm MYSTIC TIGER</span></li>
+      <li data-date="2026-10-03"><b>10/03</b><span>Hellada Art Gallery Closing Artist Reception Party 5pm-? MYSTIC TIGER</span></li>
+      <li data-date="2026-10-04"><b>10/04</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-10-10"><b>10/10</b><span>Second Saturday Art Walk Hellada Art Gallery 2-5pm MYSTIC TIGER</span></li>
+      <li data-date="2026-10-11"><b>10/11</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-10-16"><b>10/16</b><span>Hyatt Regency Hotel - Long Beach Music Museum 5:30-7:30pm MYSTIC TIGER</span></li>
+      <li data-date="2026-10-17"><b>10/17</b><span>Canopy &amp; Craft Street Fair on Pine Ave. 4-5pm MYSTIC TIGER</span></li>
+      <li data-date="2026-10-18"><b>10/18</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-10-25"><b>10/25</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-10-30"><b>10/30</b><span>Hyatt Regency Hotel - Long Beach Music Museum 5:30-7:30pm MYSTIC TIGER</span></li>
+      <li data-date="2026-10-31"><b>10/31</b><span>Hyatt Regency Hotel - Long Beach Music Museum 5:30-7:30pm MYSTIC TIGER</span></li>
+      <li class="cal-month">November 2026</li>
+      <li data-date="2026-11-01"><b>11/01</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-11-06"><b>11/06</b><span>Marina Wine Bar 7-10pm with DV &amp; Moonjellies</span></li>
+      <li data-date="2026-11-07"><b>11/07</b><span>Private Party with CC Band</span></li>
+      <li data-date="2026-11-08"><b>11/08</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-11-12"><b>11/12</b><span>Polish Film Festival Opening Gala Event, El Portel Theater, Tix $100 ea. MYSTIC TIGER</span></li>
+      <li data-date="2026-11-15"><b>11/15</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-11-22"><b>11/22</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li data-date="2026-11-28"><b>11/28</b><span>Private Party at Linda P. 2-5pm with MYSTIC TIGER</span></li>
+      <li data-date="2026-11-29"><b>11/29</b><span>Marina Wine Bar 6:30-9:30pm CC Band</span></li>
+      <li class="cal-month">December 2026</li>
+      <li data-date="2026-12-14"><b>12/14</b><span>Private Party @Artist Row, Anaheim 5:30 PM</span></li>
+    </ul></div>
+    <form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
   <dialog id="depDialog"><h3>Deposit or tip</h3><img class="qr" src="img/payment-qr.jpg" alt="QR codes for PayPal, Cash App and Venmo"><p>Scan for <b>PayPal, Cash App or Venmo</b>, or send by <b>Zelle</b> through Chase to <b>(562) 284-3541</b>.</p><p>Deposits hold your date and are non-refundable, unless we can't perform. Text us after paying for a receipt.</p><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
   <dialog id="vidDialog"><div class="vidwrap"><iframe id="vidFrame" title="Mystic Tiger video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
   <dialog id="lightbox"><img id="lbImg" alt=""><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
@@ -665,7 +783,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
 </footer>
 
 <script>
-(function(){var b=document.getElementById("gigBtn"),d=document.getElementById("gigDialog"),l=document.getElementById("gigList");if(!b||!d||!l)return;var now=new Date();l.querySelectorAll("li[data-date]").forEach(function(li){var u=li.dataset.date.split("-");if(u.length===3&&now>=new Date(+u[0],u[1]-1,+u[2]+1))li.remove();});if(!l.querySelector("li")){b.remove();return;}b.addEventListener("click",function(){try{d.showModal()}catch(e){d.setAttribute("open","")}});d.addEventListener("click",function(e){if(e.target===d)d.close();});})();
+(function(){var b=document.getElementById("gigBtn"),d=document.getElementById("gigDialog"),l=document.getElementById("gigList");if(!b||!d||!l)return;var now=new Date(),next=null;l.querySelectorAll("li[data-date]").forEach(function(li){var u=li.dataset.date.split("-");if(now>=new Date(+u[0],u[1]-1,+u[2]+1))li.classList.add("past");else if(!next)next=li;});if(next){var u=next.dataset.date.split("-");next.classList.add("next");document.getElementById("gnDate").textContent=u[1]+"/"+u[2]+"/"+u[0];document.getElementById("gnWhat").textContent=next.querySelector("span").textContent;document.getElementById("gigNext").hidden=false;}b.addEventListener("click",function(){try{d.showModal()}catch(e){d.setAttribute("open","")}});d.addEventListener("click",function(e){if(e.target===d)d.close();});})();
 // A refresh always starts at the top (Home), even if the address ends in #book etc.
 try{history.scrollRestoration="manual";}catch(e){}
 (()=>{const n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null;const isReload=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(!isReload)return;if(location.hash)history.replaceState(null,"",location.pathname+location.search);const top=()=>{try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(e){window.scrollTo(0,0);}};top();addEventListener("load",()=>{top();setTimeout(top,60);});})();
