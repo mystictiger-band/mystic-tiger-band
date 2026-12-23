@@ -655,6 +655,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
           <span>Los Angeles</span><span>Orange County</span><span>Beverly Hills</span><span>Santa Monica</span><span>South Bay</span><span>Long Beach</span><span>Seal Beach</span><span>Sunset Beach</span><span>Huntington Beach</span><span>Newport Beach</span><span>Laguna Beach</span>
         </div>
         <p class="eyebrow gold-lg" style="margin-top:20px">Anywhere in the World</p>
+        <button class="btn gig-btn" type="button" id="gigBtn2" style="margin-top:6px">Upcoming Dates</button>
       </div>
     </div>
   </section>
@@ -797,7 +798,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
 /* Open the calendar at the current month (or the next month that has dates, or the last one listed) */
 var box=l.parentNode;function toMonth(){var ym=now.getFullYear()+"-"+("0"+(now.getMonth()+1)).slice(-2),all=[].slice.call(l.querySelectorAll("li[data-date]")),t=all.filter(function(li){return li.dataset.date.slice(0,7)>=ym;})[0];if(!t&&all.length){var lm=all[all.length-1].dataset.date.slice(0,7);t=all.filter(function(li){return li.dataset.date.slice(0,7)===lm;})[0];}if(!t)return;var h=l.querySelector(".cal-month");box.scrollTop+=t.getBoundingClientRect().top-box.getBoundingClientRect().top-(h?h.offsetHeight:0);}
 function openCal(){if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}toMonth();}
-b.addEventListener("click",openCal);d.addEventListener("click",function(e){if(e.target===d)d.close();});
+b.addEventListener("click",openCal);var b2=document.getElementById("gigBtn2");if(b2)b2.addEventListener("click",openCal);d.addEventListener("click",function(e){if(e.target===d)d.close();});
 var nc=document.getElementById("navCal");if(nc)nc.addEventListener("click",function(e){e.preventDefault();openCal();});
 /* Links to /#calendar (from the Deposit page, a text, a post) open the calendar too */
 function fromHash(){if(location.hash!=="#calendar")return;try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}openCal();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(toMonth);}
