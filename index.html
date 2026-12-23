@@ -240,6 +240,8 @@ nav{font-size:16px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .mini-proof{margin-top:24px;color:var(--muted);font-size:15px}
 /* Playing Next: red button in the hero opens #gigDialog. Full calendar lives in #gigList; JS greys out past dates and puts the next upcoming one in the box on top */
+/* Stack is as wide as the two buttons, so Upcoming Dates centers under them */
+.cta-stack{display:grid;width:max-content;max-width:100%}.cta-stack .mini-proof{width:0;min-width:100%;white-space:nowrap}.cta-stack .gig-btn{justify-self:center}@media (max-width:389px){.cta-stack .mini-proof{white-space:normal}}
 .gig-btn{margin-top:22px;background:var(--red);border-color:var(--red);color:#fff}
 .gig-btn:hover{background:#c41e23;border-color:#c41e23;color:#fff}
 #gigDialog{background:var(--panel);color:var(--cream);border:1px solid var(--red);border-radius:10px;padding:24px;max-width:min(92vw,520px);width:100%}
@@ -465,12 +467,14 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
       <div>
         <h1 class="wordmark"><img class="wm-img" src="img/wordmark.png" alt="Mystic Tiger Band" width="765" height="348"><span class="sr-only"> · Live Wedding &amp; Event Band in Long Beach, Los Angeles &amp; Orange County</span></h1>
         <p class="lede">R&amp;B, Yacht Rock, Motown, Oldies &amp; Current Pop, for Weddings, Corporate Parties and Upscale Venues.</p>
+        <div class="cta-stack">
         <div class="cta-row">
           <a class="btn btn-solid" href="#book">Book Now</a>
           <a class="btn btn-ghost" href="#packages">See packages</a>
         </div>
         <p class="mini-proof"><span class="stars">★★★★★</span>&nbsp; Loved by brides, grooms &amp; venues</p>
         <button class="btn gig-btn" type="button" id="gigBtn">Upcoming Dates</button>
+        </div>
       </div>
       <a class="reel" href="https://youtu.be/5iW-wVq7_XA" target="_blank" rel="noopener" aria-label="Watch the Mystic Tiger promo video">
         <img src="img/duo-live-music.jpg" alt="Danny and Christina with the red Mystic Tiger logo: Live Music, MysticTigerBand.com">
