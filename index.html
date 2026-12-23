@@ -224,6 +224,7 @@ nav{font-size:16px}
 @media (max-width:760px){nav{display:none}header .btn{margin-left:auto}}
 .logo{flex:none}header .btn{white-space:nowrap;flex:none}
 @media (max-width:1000px) and (min-width:761px){header .wrap{gap:16px}nav{gap:14px;font-size:14px}header .btn{padding:10px 16px;font-size:14px}}
+@media (max-width:850px) and (min-width:761px){header .wrap{gap:12px}nav{gap:9px;font-size:13px}header .btn{padding:10px 13px;font-size:13px}}
 
 /* Hero */
 .hero{padding-block:64px 88px}
@@ -450,7 +451,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
 <header>
   <div class="wrap">
     <a class="logo" href="#top" data-top><img src="img/logo.jpg" alt="Mystic Tiger Band"></a>
-    <nav aria-label="Main"><a href="#top" data-top>Home</a><a href="#band">Band</a><a href="#packages">Packages</a><a href="#events">Events</a><a href="#reviews">Reviews</a><a href="#videos">Videos</a><a href="#gallery">Gallery</a><a href="/deposit">Deposit</a></nav>
+    <nav aria-label="Main"><a href="#top" data-top>Home</a><a href="#band">Band</a><a href="#packages">Packages</a><a href="#events">Events</a><a href="#calendar" id="navCal" aria-haspopup="dialog">Calendar</a><a href="#reviews">Reviews</a><a href="#videos">Videos</a><a href="#gallery">Gallery</a><a href="/deposit">Deposit</a></nav>
     <a class="btn btn-solid" href="#book">Book Now</a>
   </div>
 </header>
@@ -792,7 +793,15 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
 </footer>
 
 <script>
-(function(){var b=document.getElementById("gigBtn"),d=document.getElementById("gigDialog"),l=document.getElementById("gigList");if(!b||!d||!l)return;var now=new Date(),next=null;l.querySelectorAll("li[data-date]").forEach(function(li){var u=li.dataset.date.split("-");if(now>=new Date(+u[0],u[1]-1,+u[2]+1))li.classList.add("past");else if(!next)next=li;});if(next){var u=next.dataset.date.split("-");next.classList.add("next");document.getElementById("gnDate").textContent=u[1]+"/"+u[2]+"/"+u[0];document.getElementById("gnWhat").textContent=next.querySelector("span").textContent;document.getElementById("gigNext").hidden=false;}b.addEventListener("click",function(){try{d.showModal()}catch(e){d.setAttribute("open","")}});d.addEventListener("click",function(e){if(e.target===d)d.close();});})();
+(function(){var b=document.getElementById("gigBtn"),d=document.getElementById("gigDialog"),l=document.getElementById("gigList");if(!b||!d||!l)return;var now=new Date(),next=null;l.querySelectorAll("li[data-date]").forEach(function(li){var u=li.dataset.date.split("-");if(now>=new Date(+u[0],u[1]-1,+u[2]+1))li.classList.add("past");else if(!next)next=li;});if(next){var u=next.dataset.date.split("-");next.classList.add("next");document.getElementById("gnDate").textContent=u[1]+"/"+u[2]+"/"+u[0];document.getElementById("gnWhat").textContent=next.querySelector("span").textContent;document.getElementById("gigNext").hidden=false;}
+/* Open the calendar at the current month (or the next month that has dates, or the last one listed) */
+var box=l.parentNode;function toMonth(){var ym=now.getFullYear()+"-"+("0"+(now.getMonth()+1)).slice(-2),all=[].slice.call(l.querySelectorAll("li[data-date]")),t=all.filter(function(li){return li.dataset.date.slice(0,7)>=ym;})[0];if(!t&&all.length){var lm=all[all.length-1].dataset.date.slice(0,7);t=all.filter(function(li){return li.dataset.date.slice(0,7)===lm;})[0];}if(!t)return;var h=l.querySelector(".cal-month");box.scrollTop+=t.getBoundingClientRect().top-box.getBoundingClientRect().top-(h?h.offsetHeight:0);}
+function openCal(){if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}toMonth();}
+b.addEventListener("click",openCal);d.addEventListener("click",function(e){if(e.target===d)d.close();});
+var nc=document.getElementById("navCal");if(nc)nc.addEventListener("click",function(e){e.preventDefault();openCal();});
+/* Links to /#calendar (from the Deposit page, a text, a post) open the calendar too */
+function fromHash(){if(location.hash!=="#calendar")return;try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}openCal();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(toMonth);}
+fromHash();addEventListener("hashchange",fromHash);})();
 // A refresh always starts at the top (Home), even if the address ends in #book etc.
 try{history.scrollRestoration="manual";}catch(e){}
 (()=>{const n=performance.getEntriesByType?performance.getEntriesByType("navigation")[0]:null;const isReload=n?n.type==="reload":!!(performance.navigation&&performance.navigation.type===1);if(!isReload)return;if(location.hash)history.replaceState(null,"",location.pathname+location.search);const top=()=>{try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(e){window.scrollTo(0,0);}};top();addEventListener("load",()=>{top();setTimeout(top,60);});})();
