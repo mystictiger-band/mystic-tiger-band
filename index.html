@@ -334,12 +334,12 @@ dialog img{max-height:84vh;width:auto;margin:0 auto;border-radius:8px}
 dialog form{display:flex;justify-content:center;margin-top:12px}
 
 /* Videos */
-.vid-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vid-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .vid{display:flex;align-items:center;gap:10px;text-decoration:none;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:14px;font-weight:600;font-size:15px;transition:border-color .2s}
 .vid:hover{border-color:var(--gold)}
 .vid .play{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
 .vid .play::after{content:"";border-left:9px solid var(--deep);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}
-@media (max-width:860px){.vid-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.vid-grid{grid-template-columns:repeat(2,1fr)}.vid:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}}
 @media (max-width:480px){.vid-grid{grid-template-columns:1fr 1fr}}
 
 /* Packages */
@@ -829,7 +829,7 @@ G("09-05","Private birthday party","1–4 pm",CC),G("09-06",...W),G("09-10","Mar
 G("10-02","Hyatt Regency Long Beach · Music Museum","5:30–7:30 pm",MT),G("10-03","Hellada Art Gallery · Closing reception","From 5 pm",MT),G("10-04",...W),G("10-10","Second Saturday Art Walk · Hellada Art Gallery","2–5 pm",MT),G("10-11",...W),G("10-16","Hyatt Regency Long Beach · Music Museum","5:30–7:30 pm",MT),G("10-17","Canopy & Craft Street Fair, Pine Ave","4–5 pm",MT),G("10-18",...W),G("10-25",...W),G("10-30","Hyatt Regency Long Beach · Music Museum","5:30–7:30 pm",MT),G("10-31","Hyatt Regency Long Beach · Music Museum","5:30–7:30 pm",MT),
 G("11-01",...W),G("11-06","Marina Wine Bar","7–10 pm · with DV & Moonjellies",""),G("11-07","Private party","",CC),G("11-08",...W),G("11-12","Polish Film Festival Opening Gala · El Portal Theater","Tickets $100",MT),G("11-15",...W),G("11-22",...W),G("11-28","Private party","2–5 pm",MT),G("11-29",...W)
 ].map(([d,w,t,b])=>["2026-"+d,w,t,b]);
-const VIDS=[["5iW-wVq7_XA","Promo"],["NlutmYj7sOs","Clip 1"],["Q4DtEDpyrEo","Clip 2"],["LKrLySFtn90","Clip 3"]];
+const VIDS=[["5iW-wVq7_XA","Promo"],["NlutmYj7sOs","Clip 1"],["Q4DtEDpyrEo","Clip 2"],["LKrLySFtn90","Clip 3"],["YdBaxod2Vcg","Clip 4"]];
 (function(){
   const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   const STYLES=[...document.querySelectorAll("#styleData > div")].map(d=>[d.dataset.style,d.querySelector("p").textContent,[...d.querySelectorAll("li")].map(li=>li.textContent)]);
