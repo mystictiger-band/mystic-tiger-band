@@ -289,6 +289,40 @@ nav{font-size:16px}
 .dots button[aria-current="true"]{background:var(--gold)}
 .msgs-note{text-align:center;color:var(--muted);font-size:14px;margin-top:12px}
 @media (max-width:600px){.nav{display:none}.slide{height:440px}}
+/* Add Your Review: last review slide opens #revDialog; the form emails through Netlify like the booking form */
+.slide .rev-add{position:relative;cursor:pointer}
+.rev-add::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,5,5,.1) 25%,rgba(6,5,5,.92) 68%)}
+.rev-cta{position:absolute;left:0;right:0;bottom:0;z-index:1;display:grid;gap:12px;justify-items:center;text-align:center;padding:0 22px 30px}
+.rev-cta .stars{font-size:26px;letter-spacing:5px;line-height:1}
+.rev-cta b{font-family:var(--display);font-weight:400;font-size:33px;line-height:1.12;color:var(--cream);text-shadow:0 2px 10px #000;text-wrap:balance}
+.rev-cta i{font:600 15px var(--body);background:var(--gold);color:var(--deep);padding:11px 22px;border-radius:999px;transition:background .2s}
+.rev-add:hover i{background:var(--cream)}
+#revDialog{background:var(--panel);color:var(--cream);border:1px solid var(--gold);border-radius:10px;max-width:min(94vw,560px);width:100%;overscroll-behavior:contain}
+.rev-in{position:relative;padding:24px}
+.rev-in h3{font-size:28px;padding-right:44px}
+.rev-in p{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.rev-x{position:absolute;right:12px;top:14px;width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:var(--cream);font-size:28px;line-height:1;cursor:pointer}
+.rev-x:hover{color:var(--gold)}
+#revForm{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+#revForm[hidden]{display:none}
+#revForm label{display:grid;gap:6px;font-size:14px;color:var(--muted);min-width:0}
+#revForm .full{grid-column:1/-1}
+.rate{border:0;margin:0;padding:0;min-width:0;font-size:14px;color:var(--muted)}
+.rate legend{padding:0;margin-bottom:2px}
+.rate-row{display:inline-flex}
+#revForm .rate-row label{position:relative;display:block;padding:2px 5px;font-size:44px;line-height:1;color:#5b5145;cursor:pointer}
+#revForm .rate-row label:first-child{padding-left:0}
+.rate-row input{position:absolute;inset:0;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+#revForm .rate-row label.on{color:var(--gold)}
+.rate-row input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+@media (hover:hover){#revForm .rate-row:hover label{color:var(--gold)}#revForm .rate-row label:hover~label{color:#5b5145}}
+#revForm .rev-ok{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.45;color:var(--cream);cursor:pointer}
+.rev-ok input{width:20px;height:20px;margin:1px 0 0;padding:0;flex:none;accent-color:var(--gold)}
+#revForm .btn{justify-self:start}
+#revForm .btn:disabled{opacity:.7;cursor:default}
+#revThanks .btn{margin-top:20px}
+#revErr{margin:0;color:#ff9d8f}
+@media (max-width:480px){#revForm{grid-template-columns:1fr}.rev-in{padding:20px}}
 /* Gallery slideshow */
 .gtrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;scroll-behavior:smooth;padding:4px 2px 8px;scrollbar-width:none}
 .gtrack::-webkit-scrollbar{display:none}
@@ -611,6 +645,29 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
     <form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
   <dialog id="depDialog"><h3>Deposit or tip</h3><img class="qr" src="img/payment-qr.jpg" alt="QR codes for PayPal, Cash App and Venmo"><p>Scan for <b>PayPal, Cash App or Venmo</b>, or send by <b>Zelle</b> through Chase to <b>(562) 284-3541</b>.</p><p>Deposits hold your date and are non-refundable, unless we can't perform. Text us after paying for a receipt.</p><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
   <dialog id="vidDialog"><div class="vidwrap"><iframe id="vidFrame" title="Mystic Tiger video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
+  <dialog id="revDialog" aria-labelledby="revTitle"><div class="rev-in">
+    <button class="rev-x" type="button" data-rev-close aria-label="Close">&times;</button>
+    <h3 id="revTitle">Add Your Review</h3>
+    <p id="revIntro">Tell us how we did. Your review goes straight to Danny.</p>
+    <form id="revForm" name="review" method="POST" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="review">
+      <input type="hidden" name="subject" id="r-subject" value="New Mystic Tiger review" data-remove-prefix>
+      <p hidden><label>Leave this empty<input name="company"></label></p>
+      <fieldset class="full rate"><legend>Your rating</legend><div class="rate-row" id="rateRow"><label><input type="radio" name="stars" value="1 star" required><span aria-hidden="true">★</span><span class="sr-only">1 star</span></label><label><input type="radio" name="stars" value="2 stars" required><span aria-hidden="true">★</span><span class="sr-only">2 stars</span></label><label><input type="radio" name="stars" value="3 stars" required><span aria-hidden="true">★</span><span class="sr-only">3 stars</span></label><label><input type="radio" name="stars" value="4 stars" required><span aria-hidden="true">★</span><span class="sr-only">4 stars</span></label><label><input type="radio" name="stars" value="5 stars" required><span aria-hidden="true">★</span><span class="sr-only">5 stars</span></label></div></fieldset>
+      <label>Your name<input id="r-name" name="name" autocomplete="name" required></label>
+      <label>Email (optional)<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      <label>Type of event<select name="event_type" required><option value="" selected disabled>Select one</option><option>Wedding</option><option>Corporate event</option><option>Private party</option><option>Birthday or anniversary</option><option>Yacht party</option><option>Festival or public event</option><option>Night out / live show</option><option>Other</option></select></label>
+      <label>Type of venue<select name="venue_type" required><option value="" selected disabled>Select one</option><option>Private home</option><option>Hotel or resort</option><option>Restaurant / wine bar</option><option>Banquet hall / event center</option><option>Country club</option><option>Winery or brewery</option><option>Beach / outdoors</option><option>Yacht / boat</option><option>Church</option><option>Other</option></select></label>
+      <label>City or venue name (optional)<input name="city_or_venue"></label>
+      <label>Event date (optional)<input name="event_date" type="text" placeholder="00/00/0000" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'"></label>
+      <label class="full">Your review<textarea name="review" rows="5" required placeholder="How was the music? What did your guests think?"></textarea></label>
+      <label class="full rev-ok"><input type="checkbox" id="r-ok"><span>It&rsquo;s OK to post my review on this website with my first name and last initial.</span></label>
+      <input type="hidden" name="ok_to_post_on_website" id="r-okv" value="No">
+      <button class="btn btn-solid full" type="submit">Send My Review</button>
+      <p class="sent" id="revErr" role="alert" hidden></p>
+    </form>
+    <div id="revThanks" hidden><p>Your review was sent to Danny. We really appreciate you taking the time!</p><button class="btn btn-solid" type="button" data-rev-close>Close</button></div>
+  </div></dialog>
   <dialog id="lightbox"><img id="lbImg" alt=""><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
 
   <section id="band">
@@ -687,6 +744,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
           <div class="slide"><button type="button" aria-label="Note from a hotel guest, tap to enlarge"><img src="img/msg-venmo.jpg" alt="Note from a hotel guest" loading="lazy" decoding="async"></button></div>
           <div class="slide"><button type="button" aria-label="Wayne on collaborating with Danny, tap to enlarge"><img src="img/msg-wayne.jpg" alt="Wayne on collaborating with Danny" loading="lazy" decoding="async"></button></div>
           <div class="slide"><button type="button" aria-label="Instagram comment from Luis, tap to enlarge"><img src="img/msg-instagram-luis.jpg" alt="Instagram comment from Luis: what amazing performers" loading="lazy" decoding="async"></button></div>
+          <div class="slide"><button type="button" class="rev-add" id="revAdd" aria-haspopup="dialog"><img src="img/gallery/duo-sax-guitar-closeup.jpg" alt="" loading="lazy" decoding="async"><span class="rev-cta"><span class="stars" aria-hidden="true">★★★★★</span><b>Add Your Review Here</b><i>Tap to Start</i></span></button></div>
         </div>
         <button class="nav next" type="button" aria-label="Next review">&#8250;</button>
       </div>
@@ -846,8 +904,8 @@ const VIDS=[["5iW-wVq7_XA","Promo"],["NlutmYj7sOs","Clip 1"],["Q4DtEDpyrEo","Cli
   VIDS.forEach(([id,t])=>{const a=document.createElement("a");a.className="vid";a.href="https://youtu.be/"+id;a.target="_blank";a.rel="noopener";a.innerHTML='<span class="play" aria-hidden="true"></span><span></span>';a.lastChild.textContent=t;g.appendChild(a);});
   const track=document.getElementById("track"),dots=document.getElementById("dots"),lb=document.getElementById("lightbox"),lbi=document.getElementById("lbImg");
   [...track.children].forEach((sl,i)=>{
-    const b=sl.querySelector("button");if(b){const im=b.querySelector("img");b.addEventListener("click",()=>{lbi.src=im.src;lbi.alt=im.alt;try{lb.showModal()}catch(e){lb.setAttribute("open","")}});}
-    const d=document.createElement("button");d.type="button";d.setAttribute("aria-label","Review "+(i+1));d.addEventListener("click",()=>{go(i);stop();});dots.appendChild(d);
+    const b=sl.querySelector("button"),add=!!b&&b.id==="revAdd";if(b&&!add){const im=b.querySelector("img");b.addEventListener("click",()=>{lbi.src=im.src;lbi.alt=im.alt;try{lb.showModal()}catch(e){lb.setAttribute("open","")}});}
+    const d=document.createElement("button");d.type="button";d.setAttribute("aria-label",add?"Add your review":"Review "+(i+1));d.addEventListener("click",()=>{go(i);stop();});dots.appendChild(d);
   });
   const slides=[...track.children];let cur=0,timer=null;
   function go(i){cur=(i+slides.length)%slides.length;track.scrollTo({left:slides[cur].offsetLeft-slides[0].offsetLeft,behavior:"smooth"});}
@@ -905,6 +963,21 @@ const VIDS=[["5iW-wVq7_XA","Promo"],["NlutmYj7sOs","Clip 1"],["Q4DtEDpyrEo","Cli
     fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(bf)).toString()})
     .then(r=>{if(!r.ok)throw 0;sent.textContent="Thanks! Your request was sent. Danny will get back to you soon.";sent.hidden=false;bf.reset();btn.textContent="Sent";})
     .catch(()=>{sent.textContent="Sorry, that didn't go through. Please call or text Danny at (562) 284-3541.";sent.hidden=false;btn.disabled=false;btn.textContent="Check availability and pricing";});});
+  const rd=document.getElementById("revDialog"),rf=document.getElementById("revForm"),rt=document.getElementById("revThanks"),re=document.getElementById("revErr"),rh=document.getElementById("revTitle"),ri=document.getElementById("revIntro"),rb=rf.querySelector('button[type="submit"]'),rStars=[...rf.querySelectorAll('input[name="stars"]')];
+  const rPaint=()=>{const n=rStars.findIndex(x=>x.checked);rStars.forEach((x,i)=>x.parentElement.classList.toggle("on",i<=n));};
+  const rDone=y=>{rf.hidden=y;ri.hidden=y;rt.hidden=!y;rh.textContent=y?"Thank You!":"Add Your Review";};
+  rStars.forEach(x=>x.addEventListener("change",rPaint));
+  document.getElementById("revAdd").addEventListener("click",()=>{stop();try{rd.showModal()}catch(e){rd.setAttribute("open","")}});
+  rd.querySelectorAll("[data-rev-close]").forEach(b=>b.addEventListener("click",()=>rd.close()));
+  let rDown=false;rd.addEventListener("pointerdown",e=>{rDown=e.target===rd;});rd.addEventListener("click",e=>{if(e.target===rd&&rDown)rd.close();});
+  rd.addEventListener("close",()=>{if(!rt.hidden)rDone(false);});
+  rf.addEventListener("submit",e=>{e.preventDefault();const st=rStars.find(x=>x.checked);document.getElementById("r-okv").value=document.getElementById("r-ok").checked?"Yes":"No";
+    document.getElementById("r-subject").value="New "+(st?st.value.replace(" stars","-star").replace(" star","-star")+" ":"")+"review from "+document.getElementById("r-name").value.trim();
+    re.hidden=true;rb.disabled=true;rb.textContent="Sending…";
+    fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(rf)).toString()})
+    .then(x=>{if(!x.ok)throw 0;rf.reset();rPaint();rDone(true);})
+    .catch(()=>{re.textContent="Sorry, that didn't go through. Please try again, or text your review to Danny at (562) 284-3541.";re.hidden=false;})
+    .finally(()=>{rb.disabled=false;rb.textContent="Send My Review";});});
   const vd=document.getElementById("vidDialog"),vf=document.getElementById("vidFrame");
   document.addEventListener("click",e=>{const a=e.target.closest('a[href*="youtu.be/"]');if(!a)return;const id=a.getAttribute("href").split("youtu.be/")[1].split(/[?&#]/)[0];if(!id||!vd.showModal)return;e.preventDefault();vf.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";vd.showModal();});
   vd.addEventListener("close",()=>{vf.src="";});vd.addEventListener("click",e=>{if(e.target===vd)vd.close();});
