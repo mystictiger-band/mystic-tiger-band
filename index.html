@@ -348,6 +348,41 @@ nav{font-size:16px}
 .ev{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}
 .ev h3{font-size:21px;color:var(--gold);margin-bottom:8px}
 .ev p{color:var(--muted);font-size:15px}
+/* Same styles as wedding-band, corporate-party-band and private-party-band pages: their content opens inside #evPanel */
+.lp .lp-h1{font-size:clamp(36px,4.8vw,58px);margin:10px 0 18px}
+.lp-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.lp-hero img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;border-radius:8px;border:1px solid var(--line)}
+.lp .lede{font-size:20px;line-height:1.55;margin:0;max-width:56ch}
+.lp-note{margin:20px 0 0;color:var(--muted);font-size:15px}
+.lp .ev-grid{grid-template-columns:repeat(3,1fr)}
+.lp .ev p+p{margin-top:10px;color:var(--cream)}
+.lp-more{text-align:center;margin:26px 0 0}
+.lp-more a,.lp-list a{color:var(--gold);text-underline-offset:3px}
+.lp-quote{max-width:760px;margin:0 auto;text-align:center}
+.lp-quote blockquote{margin:16px 0;font-family:var(--display);font-size:clamp(21px,2.4vw,27px);line-height:1.45}
+.lp-quote cite{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lp-faq{max-width:760px;margin:0 auto;display:grid;gap:22px}
+.lp-faq h3{font-size:22px;color:var(--gold);margin-bottom:6px}
+.lp-faq p{margin:0;color:var(--cream)}
+.lp-list{max-width:760px;margin:0 auto;padding-left:20px;display:grid;gap:10px;font-size:18px}
+.lp-end{text-align:center}.lp-end .cta-row{justify-content:center}
+.lp-poster{grid-template-columns:1fr 1.1fr;gap:40px}.lp-poster img{aspect-ratio:auto;height:auto;object-fit:contain}
+@media (max-width:900px){.lp .ev-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.lp-hero{grid-template-columns:1fr;gap:32px}.lp-hero img{aspect-ratio:1}.lp-poster{grid-template-columns:1fr}.lp-poster img{aspect-ratio:auto}}
+@media (max-width:540px){.lp .ev-grid{grid-template-columns:1fr}}
+/* Event panel: opens under the clicked card, retracts once scrolled out of view (like the song lists) */
+.ev-panel{grid-column:1/-1;position:relative;min-width:0;background:var(--deep);border:1px solid var(--gold);border-radius:10px;padding:44px 36px;scroll-margin-top:12px}
+.ev-panel[hidden]{display:none}
+.ev-panel section{padding-block:0;background:none;border:0}
+.ev-panel section+section{margin-top:44px;padding-top:44px;border-top:1px solid var(--line)}
+.ev-panel .wrap{max-width:none;padding:0}
+.ev-panel .head{margin-bottom:28px}.ev-panel .head h2{font-size:clamp(28px,3.4vw,38px)}
+.ev-panel .lp-h1{font-size:clamp(32px,4vw,46px)}
+.ev-x{position:absolute;right:10px;top:10px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(6,5,5,.8);color:var(--cream);font-size:28px;line-height:1;cursor:pointer}
+.ev-x:hover{color:var(--gold)}
+.ev-back{text-align:center;margin:36px 0 0}
+.ev:has(.ev-more[aria-expanded="true"]){border-color:var(--gold)}
+@media (max-width:760px){.ev-panel{padding:56px 18px 32px}}
 .ev-more{display:inline-block;margin-top:10px;font-size:15px;color:var(--gold);text-underline-offset:3px}
 .member .press{margin-top:10px;font-size:15px}.member .press a{color:var(--gold);text-underline-offset:3px}
 .where{margin-top:40px;text-align:center}
@@ -1028,6 +1063,34 @@ const VIDS=[["5iW-wVq7_XA","Promo"],["NlutmYj7sOs","Clip 1"],["Q4DtEDpyrEo","Cli
     .then(x=>{if(!x.ok)throw 0;mf.reset();mDone(true);})
     .catch(()=>{me.textContent="Sorry, that didn't go through. Please try again, or text Danny at (562) 284-3541.";me.hidden=false;})
     .finally(()=>{mb.disabled=false;mb.textContent="Sign Me Up";});});
+  /* Event links open their page's content right under the card. The pages themselves stay real links for Google, new tabs and sharing. */
+  (()=>{const grid=document.querySelector("#events .ev-grid"),links=[...grid.querySelectorAll(".ev-more")],root=document.documentElement,cache={};
+    if(!window.fetch||!window.DOMParser||!("IntersectionObserver" in window))return;
+    const pn=document.createElement("div");pn.id="evPanel";pn.className="ev-panel lp";pn.hidden=true;pn.setAttribute("role","region");
+    let cur=null,seen=false,want=null;
+    links.forEach(a=>{a.setAttribute("aria-expanded","false");a.setAttribute("aria-controls","evPanel");});
+    function shut(back){if(!cur)return;const a=cur,after=grid.nextElementSibling,above=pn.getBoundingClientRect().bottom<=120;cur=null;seen=false;a.setAttribute("aria-expanded","false");
+      root.style.overflowAnchor="none";const y=after.getBoundingClientRect().top;pn.hidden=true;const d=after.getBoundingClientRect().top-y;
+      if(back){a.closest(".ev").scrollIntoView({behavior:"instant",block:"center"});a.focus({preventScroll:true});}
+      else if(above)window.scrollBy({top:d,behavior:"instant"});
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{root.style.overflowAnchor="";}));}
+    async function load(u){if(cache[u])return cache[u];const x=await fetch(u);if(!x.ok)throw 0;const m=new DOMParser().parseFromString(await x.text(),"text/html").querySelector("main.lp");if(!m)throw 0;
+      const h=m.querySelector("h1");if(h){const n=document.createElement("h2");n.className="lp-h1";n.innerHTML=h.innerHTML;h.replaceWith(n);}
+      m.querySelectorAll("section").forEach(x=>{if(x.querySelector(".pk-grid,.lp-end"))x.remove();});
+      m.querySelectorAll('a[href^="/#"]').forEach(l=>l.setAttribute("href",l.getAttribute("href").slice(1)));
+      return cache[u]=m.innerHTML;}
+    async function show(a){const u=a.getAttribute("href");want=a;let h;try{h=await load(u)}catch(e){location.href=u;return;}if(want!==a)return;
+      if(cur)shut(false);const cards=[...grid.children].filter(c=>c!==pn),n=getComputedStyle(grid).gridTemplateColumns.split(" ").length,i=cards.indexOf(a.closest(".ev"));
+      const last=cards[Math.min(cards.length,(Math.floor(i/n)+1)*n)-1];
+      pn.innerHTML='<button class="ev-x" type="button" data-ev-close aria-label="Close">&times;</button>'+h+'<p class="ev-back"><button class="btn btn-ghost" type="button" data-ev-close>Close</button></p>';
+      pn.setAttribute("aria-label",a.closest(".ev").querySelector("h3").textContent);last.after(pn);pn.hidden=false;cur=a;seen=false;a.setAttribute("aria-expanded","true");
+      pn.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});}
+    links.forEach(a=>a.addEventListener("click",e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(cur===a)shut(true);else show(a);}));
+    pn.addEventListener("click",e=>{if(e.target.closest("[data-ev-close]")){shut(true);return;}
+      const l=e.target.closest('a[href^="#"]');if(!l)return;shut(false);if(l.getAttribute("href")==="#calendar"){e.preventDefault();e.stopPropagation();document.getElementById("gigBtn2").click();}});
+    pn.addEventListener("keydown",e=>{if(e.key==="Escape")shut(true);});
+    new IntersectionObserver(es=>es.forEach(e=>{if(!cur)return;if(e.isIntersecting)seen=true;else if(seen)shut(false);}),{rootMargin:"-100px 0px 0px 0px"}).observe(pn);
+  })();
   const vd=document.getElementById("vidDialog"),vf=document.getElementById("vidFrame");
   document.addEventListener("click",e=>{const a=e.target.closest('a[href*="youtu.be/"]');if(!a)return;const id=a.getAttribute("href").split("youtu.be/")[1].split(/[?&#]/)[0];if(!id||!vd.showModal)return;e.preventDefault();vf.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";vd.showModal();});
   vd.addEventListener("close",()=>{vf.src="";});vd.addEventListener("click",e=>{if(e.target===vd)vd.close();});
