@@ -367,11 +367,12 @@ nav{font-size:16px}
 .lp-list{max-width:760px;margin:0 auto;padding-left:20px;display:grid;gap:10px;font-size:18px}
 .lp-end{text-align:center}.lp-end .cta-row{justify-content:center}
 .lp-poster{grid-template-columns:1fr 1.1fr;gap:40px}.lp-poster img{aspect-ratio:auto;height:auto;object-fit:contain}
+.lp-full img{aspect-ratio:auto;height:auto;object-fit:contain}
 @media (max-width:900px){.lp .ev-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.lp-hero{grid-template-columns:1fr;gap:32px}.lp-hero img{aspect-ratio:1}.lp-poster{grid-template-columns:1fr}.lp-poster img{aspect-ratio:auto}}
+@media (max-width:760px){.lp-hero{grid-template-columns:1fr;gap:32px}.lp-hero img{aspect-ratio:1}.lp-poster{grid-template-columns:1fr}.lp-poster img,.lp-full img{aspect-ratio:auto}}
 @media (max-width:540px){.lp .ev-grid{grid-template-columns:1fr}}
 /* Event panel: opens under the clicked card, retracts once scrolled out of view (like the song lists) */
-.ev-panel{grid-column:1/-1;position:relative;min-width:0;background:var(--deep);border:1px solid var(--gold);border-radius:10px;padding:44px 36px;scroll-margin-top:12px}
+.ev-panel{grid-column:1/-1;position:relative;min-width:0;background:var(--deep);border:1px solid var(--gold);border-radius:10px;padding:62px 36px 44px;scroll-margin-top:12px}
 .ev-panel[hidden]{display:none}
 .ev-panel section{padding-block:0;background:none;border:0}
 .ev-panel section+section{margin-top:44px;padding-top:44px;border-top:1px solid var(--line)}
@@ -778,7 +779,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
         <article class="ev"><h3>Weddings</h3><p>Wedding ceremony music, cocktail hour, dinner sets, your first dance song and a full dance-floor reception.</p><a class="ev-more" href="/wedding-band">Our wedding music</a></article>
         <article class="ev"><h3>Corporate events</h3><p>Corporate functions, company holiday parties, luncheons, award dinners and client receptions.</p><a class="ev-more" href="/corporate-party-band">Our corporate music</a></article>
         <article class="ev"><h3>Private parties</h3><p>Birthday parties, graduations, anniversaries, retirement parties and backyard celebrations.</p><a class="ev-more" href="/private-party-band">Our party music</a></article>
-        <article class="ev"><h3>Hotels &amp; lounges</h3><p>Hotel lobby music, hotel lounges and ballrooms. Regulars at the Hyatt Regency Long Beach.</p></article>
+        <article class="ev"><h3>Hotels &amp; lounges</h3><p>Hotel lobby music, hotel lounges and ballrooms. Regulars at the Hyatt Regency Long Beach.</p><a class="ev-more" href="/hotel-lounge-music">Our hotel music</a></article>
         <article class="ev"><h3>On the water</h3><p>Cruise ships, yacht clubs, party boats and harbor cruises. Huntington Harbor Yacht Club regulars.</p></article>
         <article class="ev"><h3>Restaurants &amp; bars</h3><p>Wine bars, restaurants, bars, clubs, nightclubs and casinos. Sundays at Marina Wine Bar.</p></article>
         <article class="ev"><h3>Festivals &amp; galas</h3><p>Festivals, street fairs, art walks, film festival galas and community events.</p></article>
@@ -930,7 +931,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
 <footer>
   <div class="wrap foot">
     <img class="lg" src="img/logo.jpg" alt="Mystic Tiger Band">
-    <div>(562) 284-3541<br>mystictigerband@gmail.com<br><a href="https://www.instagram.com/mystictigerband/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/mystictigerband" target="_blank" rel="noopener">Facebook</a><br><a href="/wedding-band">Weddings</a> · <a href="/corporate-party-band">Corporate Events</a> · <a href="/private-party-band">Private Parties</a><br><a href="/privacy">Privacy Policy</a></div>
+    <div>(562) 284-3541<br>mystictigerband@gmail.com<br><a href="https://www.instagram.com/mystictigerband/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/mystictigerband" target="_blank" rel="noopener">Facebook</a><br><a href="/wedding-band">Weddings</a> · <a href="/corporate-party-band">Corporate Events</a> · <a href="/private-party-band">Private Parties</a> · <a href="/hotel-lounge-music">Hotels &amp; Lounges</a><br><a href="/privacy">Privacy Policy</a></div>
   </div>
 </footer>
 
