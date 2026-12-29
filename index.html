@@ -244,6 +244,19 @@ nav{font-size:16px}
 .cta-stack{display:grid;width:max-content;max-width:100%}.cta-stack .mini-proof{width:0;min-width:100%;white-space:nowrap}.cta-stack .gig-btn{justify-self:center}@media (max-width:389px){.cta-stack .mini-proof{white-space:normal}}
 .gig-btn{margin-top:22px;background:var(--red);border-color:var(--red);color:#fff}
 .gig-btn:hover{background:#c41e23;border-color:#c41e23;color:#fff}
+/* Mailing list: [data-mail-open] buttons open #mailDialog; the form emails through Netlify like the booking form */
+.mail-btn{margin-top:12px}.cta-stack .mail-btn{justify-self:center}
+#mailDialog{background:var(--panel);color:var(--cream);border:1px solid var(--gold);border-radius:10px;max-width:min(94vw,440px);width:100%}
+#mailForm{display:grid;gap:16px;margin-top:18px}
+#mailForm[hidden]{display:none}
+#mailForm label{display:grid;gap:6px;font-size:14px;color:var(--muted);min-width:0}
+#mailForm .btn{justify-self:start}
+#mailForm .btn:disabled{opacity:.7;cursor:default}
+#mailForm .mail-ok{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.45;color:var(--cream);cursor:pointer}
+.mail-ok input{width:20px;height:20px;margin:1px 0 0;padding:0;flex:none;accent-color:var(--gold)}
+#mailForm .mail-fine{margin:0;font-size:13px;line-height:1.5}
+#mailErr{margin:0;color:#ff9d8f}
+#mailThanks .btn{margin-top:20px}
 #gigDialog{background:var(--panel);color:var(--cream);border:1px solid var(--red);border-radius:10px;padding:24px;max-width:min(92vw,520px);width:100%}
 #gigDialog h3{font-size:26px;margin-bottom:14px}
 .gig-next{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;background:var(--ink);padding:12px 16px;margin-bottom:18px}
@@ -508,6 +521,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
         </div>
         <p class="mini-proof"><span class="stars">★★★★★</span>&nbsp; Loved by Brides, Grooms and Venues</p>
         <button class="btn gig-btn" type="button" id="gigBtn">Upcoming Dates</button>
+        <button class="btn btn-ghost mail-btn" type="button" data-mail-open aria-haspopup="dialog">Join Our Mailing List</button>
         </div>
       </div>
       <a class="reel" href="https://youtu.be/5iW-wVq7_XA" target="_blank" rel="noopener" aria-label="Watch the Mystic Tiger promo video">
@@ -645,6 +659,24 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
     <form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
   <dialog id="depDialog"><h3>Deposit or tip</h3><img class="qr" src="img/payment-qr.jpg" alt="QR codes for PayPal, Cash App and Venmo"><p>Scan for <b>PayPal, Cash App or Venmo</b>, or send by <b>Zelle</b> through Chase to <b>(562) 284-3541</b>.</p><p>Deposits hold your date and are non-refundable, unless we can't perform. Text us after paying for a receipt.</p><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
   <dialog id="vidDialog"><div class="vidwrap"><iframe id="vidFrame" title="Mystic Tiger video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
+  <dialog id="mailDialog" aria-labelledby="mailTitle"><div class="rev-in">
+    <button class="rev-x" type="button" data-mail-close aria-label="Close">&times;</button>
+    <h3 id="mailTitle">Join Our Mailing List</h3>
+    <p id="mailIntro">Be the first to hear about upcoming shows and band news from Mystic Tiger Band.</p>
+    <form id="mailForm" name="mailing-list" method="POST" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="mailing-list">
+      <input type="hidden" name="subject" id="m-subject" value="New mailing list sign-up" data-remove-prefix>
+      <p hidden><label>Leave this empty<input name="company"></label></p>
+      <label>Your name<input id="m-name" name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <label>City (optional)<input name="city" autocomplete="address-level2" placeholder="For shows near you"></label>
+      <label class="mail-ok"><input type="checkbox" name="consent" value="Yes, email me about Mystic Tiger Band shows and news" required><span>Yes, email me about Mystic Tiger Band shows and news. I can unsubscribe any time.</span></label>
+      <button class="btn btn-solid" type="submit">Sign Me Up</button>
+      <p class="mail-fine">We never sell your email. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>. To leave the list, email mystictigerband@gmail.com.</p>
+      <p id="mailErr" role="alert" hidden></p>
+    </form>
+    <div id="mailThanks" hidden><p>Thanks for joining! We&rsquo;ll let you know when we&rsquo;re playing next.</p><button class="btn btn-solid" type="button" data-mail-close>Close</button></div>
+  </div></dialog>
   <dialog id="revDialog" aria-labelledby="revTitle"><div class="rev-in">
     <button class="rev-x" type="button" data-rev-close aria-label="Close">&times;</button>
     <h3 id="revTitle">Add Your Review</h3>
@@ -721,6 +753,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
         </div>
         <p class="eyebrow gold-lg" style="margin-top:20px">Anywhere in the World</p>
         <button class="btn gig-btn" type="button" id="gigBtn2" style="margin-top:6px">Upcoming Dates</button>
+        <div><button class="btn btn-ghost mail-btn" type="button" data-mail-open aria-haspopup="dialog">Join Our Mailing List</button></div>
       </div>
     </div>
   </section>
@@ -857,7 +890,7 @@ main .gold-lg{font-family:var(--display);font-size:clamp(22px,3vw,32px);line-hei
 <footer>
   <div class="wrap foot">
     <img class="lg" src="img/logo.jpg" alt="Mystic Tiger Band">
-    <div>(562) 284-3541<br>mystictigerband@gmail.com<br><a href="https://www.instagram.com/mystictigerband/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/mystictigerband" target="_blank" rel="noopener">Facebook</a></div>
+    <div>(562) 284-3541<br>mystictigerband@gmail.com<br><a href="https://www.instagram.com/mystictigerband/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/mystictigerband" target="_blank" rel="noopener">Facebook</a><br><a href="/privacy">Privacy Policy</a></div>
   </div>
 </footer>
 
@@ -978,6 +1011,18 @@ const VIDS=[["5iW-wVq7_XA","Promo"],["NlutmYj7sOs","Clip 1"],["Q4DtEDpyrEo","Cli
     .then(x=>{if(!x.ok)throw 0;rf.reset();rPaint();rDone(true);})
     .catch(()=>{re.textContent="Sorry, that didn't go through. Please try again, or text your review to Danny at (562) 284-3541.";re.hidden=false;})
     .finally(()=>{rb.disabled=false;rb.textContent="Send My Review";});});
+  const md=document.getElementById("mailDialog"),mf=document.getElementById("mailForm"),mt=document.getElementById("mailThanks"),me=document.getElementById("mailErr"),mb=mf.querySelector('button[type="submit"]');
+  const mDone=y=>{mf.hidden=y;document.getElementById("mailIntro").hidden=y;mt.hidden=!y;document.getElementById("mailTitle").textContent=y?"You\u2019re on the List!":"Join Our Mailing List";};
+  document.querySelectorAll("[data-mail-open]").forEach(b=>b.addEventListener("click",()=>{try{md.showModal()}catch(e){md.setAttribute("open","")}}));
+  md.querySelectorAll("[data-mail-close]").forEach(b=>b.addEventListener("click",()=>md.close()));
+  let mDown=false;md.addEventListener("pointerdown",e=>{mDown=e.target===md;});md.addEventListener("click",e=>{if(e.target===md&&mDown)md.close();});
+  md.addEventListener("close",()=>{if(!mt.hidden)mDone(false);});
+  mf.addEventListener("submit",e=>{e.preventDefault();document.getElementById("m-subject").value="New mailing list sign-up: "+document.getElementById("m-name").value.trim();
+    me.hidden=true;mb.disabled=true;mb.textContent="Sending…";
+    fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(mf)).toString()})
+    .then(x=>{if(!x.ok)throw 0;mf.reset();mDone(true);})
+    .catch(()=>{me.textContent="Sorry, that didn't go through. Please try again, or text Danny at (562) 284-3541.";me.hidden=false;})
+    .finally(()=>{mb.disabled=false;mb.textContent="Sign Me Up";});});
   const vd=document.getElementById("vidDialog"),vf=document.getElementById("vidFrame");
   document.addEventListener("click",e=>{const a=e.target.closest('a[href*="youtu.be/"]');if(!a)return;const id=a.getAttribute("href").split("youtu.be/")[1].split(/[?&#]/)[0];if(!id||!vd.showModal)return;e.preventDefault();vf.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";vd.showModal();});
   vd.addEventListener("close",()=>{vf.src="";});vd.addEventListener("click",e=>{if(e.target===vd)vd.close();});
